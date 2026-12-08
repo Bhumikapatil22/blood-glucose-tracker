@@ -1,0 +1,39 @@
+# Starts PostgreSQL for local development:  docker compose up -d
+# Whole app in containers (API + frontend on http://localhost:5000):  docker compose --profile app up --build
+# Credentials match backend/.env.example, so you can copy that file as-is.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sweety-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sweety
+    ports:
+      - "5432:5432"
+    volumes:
+      - sweety-data:/var/lib/postgresql/data
+      # Runs once on first start: creates the separate database used by `npm test`.
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sweety"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional: the complete app. Only starts with --profile app.
+  app:
+    profiles: ["app"]
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/sweety
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  sweety-data:

@@ -1,0 +1,20 @@
+# Free deployment on Render (https://render.com) - "New > Blueprint" and pick this repo.
+# The API serves the built frontend, so one free web service is all that is needed.
+# The database is a free Neon Postgres (https://neon.com): paste its connection string as DATABASE_URL.
+services:
+  - type: web
+    name: sweety
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend ci --include=dev && npm --prefix frontend run build && npm --prefix backend ci
+    startCommand: npm --prefix backend run db:migrate && npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # set in the Render dashboard (Neon connection string, ends with ?sslmode=require)

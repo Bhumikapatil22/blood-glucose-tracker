@@ -1,0 +1,13 @@
+{
+  "name": "sweety-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end test: real browser against the real API and database",
+  "scripts": {
+    "pretest": "npm --prefix ../frontend run build",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
