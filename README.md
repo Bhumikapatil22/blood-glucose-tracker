@@ -4,7 +4,7 @@ Sweety lets a diabetes patient record up to **4 blood glucose readings a day** (
 
 **Stack:** React (Vite) · Node.js + Express 5 · PostgreSQL · JWT auth · bcrypt · Recharts · Vitest · Playwright
 
-![Reports page](docs/screenshots/Screenshot (94).png)
+![Reports page](docs/screenshots/Screenshot%20%2894%29.png)
 
 **Highlights**
 
