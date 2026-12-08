@@ -215,4 +215,4 @@ Because the API serves the built frontend, there is no CORS setup and no second 
 | --- | --- |
 | ![Readings](docs/screenshots/readings.jpg) | ![Reports](docs/screenshots/reports.jpg) |
 
-_Add a link to the 2–3 minute screen recording here._
+
